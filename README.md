@@ -69,7 +69,7 @@ Below is the end-to-end data sequence when a user requests a scan:
                                      │  Groq API Key Rotator Core    │
                                      │  [Key 1] ──► [Key 2] ──► Retry│
                                      └───────────────────────────────┘
-
+```
 #### 🔁 Flow Sequence Breakpoints
 
 1. **Ingestion Loop:** The `React Client` dispatches payloads to the `FastAPI App`. If a remote URL is provided, the `Git Engine` extracts components into temporary scratch memory.
@@ -95,3 +95,109 @@ CodeGuardianAI/
 ├── requirements.txt                 # Core backend package matrix
 ├── .env.example                     # Reference tracking template file
 └── .gitignore                       # Core version-control restriction rules
+
+```
+
+## Prerequisites
+
+- Python **3.10+**
+- Node.js **18+** (for frontend)
+- Groq API keys (free tier): https://console.groq.com/
+
+## Setup
+
+### 1) Backend (FastAPI)
+
+Create an env file and add your Groq keys:
+
+```powershell
+copy .env.example .env
+```
+
+Edit `.env` and set **at least 2** keys:
+
+```env
+GROQ_API_KEY_1=gsk_...
+GROQ_API_KEY_2=gsk_...
+# Optional extras
+GROQ_API_KEY_3=gsk_...
+```
+
+Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Run the API:
+
+```powershell
+python main.py
+```
+
+Open Swagger docs:
+
+- `http://localhost:8000/docs`
+
+### 2) Frontend (React + Vite)
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open:
+
+- `http://localhost:5173`
+
+If your backend is not on `http://localhost:8000`, set:
+
+```powershell
+$env:VITE_API_BASE_URL="http://localhost:8000"
+```
+
+## API reference
+
+### Health
+
+- `GET /health` — returns service status and Groq key count/requirement
+- `GET /status` — returns detailed status and feature list
+
+### Scan a GitHub repository
+
+- `POST /scan-link`
+- Body:
+
+```json
+{ "repo_url": "https://github.com/user/repo" }
+```
+
+### Scan uploaded files
+
+- `POST /scan-upload`
+- `multipart/form-data` field name: `files` (multiple files allowed)
+
+## Running the included scripts
+
+These are simple “manual test” scripts you can run locally:
+
+```powershell
+python test_agents.py
+python test_integration.py
+python test_github_downloader.py
+python test_api.py
+```
+
+## Common issues / troubleshooting
+
+- **503 Groq not configured**: you must set at least `GROQ_API_KEY_1` and `GROQ_API_KEY_2` in `.env` (see `.env.example`).
+- **Groq rate limits**: add more keys (`GROQ_API_KEY_3`, `GROQ_API_KEY_4`, …). Rotation is automatic.
+- **Frontend can’t reach backend**: confirm backend is running on port 8000, or set `VITE_API_BASE_URL`.
+- **Large repos are slow**: scanning downloads + extracts many files; try a smaller repo first.
+
+## Security notes (important)
+
+- Never commit `.env` (use `.env.example` only).
+- If you accidentally committed secrets to Git, rotate them immediately.
+- This tool helps detection, but it’s not a substitute for a full security review.
