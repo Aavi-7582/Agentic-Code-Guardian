@@ -3,7 +3,7 @@ Test Script for Module 2: Multi-Agent Pipeline Validation
 
 This script tests:
 1. Groq API connectivity
-2. All 4 agents executing correctly
+2. All 4 agents executing corretly
 3. JSON response parsing
 4. Error handling with key rotation
 
@@ -55,8 +55,8 @@ import os
 from flask import Flask
 
 # Intentional vulnerability
-DB_PASSWORD = "postgres_admin_secure123"
-API_KEY = "FAKEAPIKEY1234567890"
+DB_PASSWORD = "demo_password_123"
+API_KEY = "FAKE_API_KEY_FOR_TESTING"
 
 app = Flask(__name__)
 
@@ -75,7 +75,7 @@ const config = {
         "test_file.py": """
 # This is a test file with fake credentials
 TEST_KEY = "test123"  # Should be marked as Low risk
-REAL_SECRET = "AIzaSyDaxxxxxxxxxxxxxxxxx1234567"  # Should be High risk
+REAL_SECRET = "FAKE_GOOGLE_API_KEY" # Should be High risk
 """
     }
     
@@ -134,21 +134,21 @@ import requests
 class DatabaseConfig:
     DB_HOST = "db.example.com"
     DB_USER = "admin"
-    DB_PASSWORD = "Passw0rd!@#$1234"
+    DB_PASSWORD = "demo_password_123"
     
     API_KEYS = {
-        "stripe": "FAKESECRET",
-        "sendgrid": "SG.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "stripe": "FAKE_API_KEY_FOR_TESTING",
+        "sendgrid": "FAKE_PASS"
     }
 
 def send_email(recipient):
     # Exposed API key in code
-    headers = {"Authorization": "Bearer AIzaSyDaxxxxxxxxxxxxxxxxx1234567"}
+    headers = {"Authorization": "Bearer FAKE_BEARER_TOKEN"}
     return requests.post("https://api.example.com/email", headers=headers)
 
 # Hardcoded SSH key
 PRIVATE_KEY = '''-----BEGIN RSA PRIVATE KEY-----
-MIIEpAIBAAKCAQEA2Z3qX2BTxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+FAKE_KEY
 -----END RSA PRIVATE KEY-----'''
 """
     }

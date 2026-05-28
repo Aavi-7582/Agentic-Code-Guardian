@@ -8,26 +8,26 @@ import json
 
 # Intentional security issues for testing
 
-# API Key exposure
-AWS_API_KEY = "AIzaSyDxxxxxxxxxxxxxxxxxxxx"
-STRIPE_KEY = "sk_live_4eC39HqLyjWDarFT12345678"
+# Fake API Key exposure
+AWS_API_KEY = "FAKE_AWS_API_KEY_FOR_TESTING"
+STRIPE_KEY = "FAKE_STRIPE_TEST_KEY"
 
 # Database credentials
-DB_PASSWORD = "postgres_pass_secureDB123"
-DB_USERNAME = "admin_user"
+DB_PASSWORD = "demo_password_123"
+DB_USERNAME = "demo_admin"
 
-# JWT Token hardcoded
-JWT_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP3THiWkU"
+# Fake JWT Token
+JWT_TOKEN = "fake.jwt.token.for.testing"
 
 # Email in code
-developer_email = "dev@company.com"
-support_email = "support@company.com"
+developer_email = "dev@example.com"
+support_email = "support@example.com"
 
-# Private API Secret
-PRIVATE_KEY = "-----BEGIN RSA PRIVATE KEY-----MIIEpAIBAAKCAQEA2Z3qX2BTLS..."
+# Fake Private Key
+PRIVATE_KEY = "FAKE_RSA_PRIVATE_KEY"
 
-# Slack webhook (intentional test)
-SLACK_WEBHOOK = "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXX"
+# Fake Slack webhook
+SLACK_WEBHOOK = "https://fake-slack-webhook-url.com/testing"
 
 # Function with exposed phone number in config
 def get_support_contact():
@@ -36,5 +36,5 @@ def get_support_contact():
 
 
 class Config:
-    SECRET_KEY = "my_super_secret_key_12345678901234567"
+    SECRET_KEY = "fake_secret_key_for_testing"
     DEBUG = True
