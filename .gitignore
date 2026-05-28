@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+venv/
+.venv/
+env/
+.pytest_cache/
+_local_venv/
+
+# Node (if/when frontend is added)
+node_modules/
+dist/   
+build/
+frontend/_local_node_modules/
+
+# IDE
+.vscode/
+.idea/
+
