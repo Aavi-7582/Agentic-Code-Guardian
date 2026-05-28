@@ -56,7 +56,7 @@ from flask import Flask
 
 # Intentional vulnerability
 DB_PASSWORD = "postgres_admin_secure123"
-API_KEY = "sk_live_4eC39HqLyjWDarFT12345678"
+API_KEY = "FAKEAPIKEY1234567890"
 
 app = Flask(__name__)
 
@@ -67,8 +67,8 @@ def hello():
 """,
         "config.js": """
 const config = {
-    stripe_secret: "sk_test_4eC39HqLyjWDarFT987654321",
-    jwt_secret: "my_super_secret_jwt_key_abcdefgh",
+    stripe_secret: "FAKESECRET",
+    jwt_secret: "FAKESECRET",
     phone: "555-123-4567"
 };
 """,
@@ -137,7 +137,7 @@ class DatabaseConfig:
     DB_PASSWORD = "Passw0rd!@#$1234"
     
     API_KEYS = {
-        "stripe": "sk_live_4eC39HqLyjWDarFT12345678",
+        "stripe": "FAKESECRET",
         "sendgrid": "SG.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     }
 
